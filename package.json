@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node test/api.test.js && node test/webapp.test.js",
     "test:api": "node test/api.test.js",
-    "test:web": "node test/webapp.test.js"
+    "test:web": "node test/webapp.test.js",
+    "test:live": "node test/live.test.js"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.0.0",

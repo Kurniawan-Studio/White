@@ -113,6 +113,7 @@ cd .. && emcc target/wasm32-unknown-emscripten/release/libwhite_web.a \
 ```bash
 cargo test --workspace     # mesin: alur integrasi penuh + golden vector HMAC
 npm install && npm test    # API Vercel + web app end-to-end (jsdom + WASM asli)
+npm run test:live          # smoke test deployment GitHub Pages yang sudah live
 ```
 
 `npm test` menjalankan:
