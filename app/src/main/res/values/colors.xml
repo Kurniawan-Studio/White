@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#6C5CE7</color>
+    <color name="brand_dark">#4834D4</color>
+    <color name="brand_soft">#EDEBFF</color>
+    <color name="bg">#F6F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#14161C</color>
+    <color name="text_secondary">#5C6270</color>
+    <color name="divider">#E6E8EF</color>
+
+    <color name="priority_high">#E74C3C</color>
+    <color name="priority_mid">#E67E22</color>
+    <color name="priority_low">#27AE60</color>
+
+    <color name="good">#27AE60</color>
+    <color name="warn">#F39C12</color>
+    <color name="bad">#E74C3C</color>
+
+    <color name="ic_launcher_bg">#6C5CE7</color>
+    <color name="dark_bg">#0F1116</color>
+    <color name="dark_surface">#171A22</color>
+</resources>

@@ -1,0 +1,12 @@
+[package]
+name = "focusforge_web"
+version = "0.1.0"
+edition = "2021"
+
+# Static archive of the whole engine (incl. the wasm bridge in core::wasm),
+# linked into a browser module with `emcc` — see ../../build_web.sh.
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+focusforge_core = { path = "../core" }

@@ -1,0 +1,10 @@
+# Android cross-compilation on an aarch64 host:
+# Termux's native clang + NDK sysroot (x86_64 NDK binaries can't run here).
+[target.aarch64-linux-android]
+linker = "/root/android-setup/bin/cc-aarch64.sh"
+
+[target.armv7-linux-androideabi]
+linker = "/root/android-setup/bin/cc-arm.sh"
+
+[target.x86_64-linux-android]
+linker = "/root/android-setup/bin/cc-x86_64.sh"

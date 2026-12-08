@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusForge</string>
+    <string name="tagline">Stop scrolling. Start finishing.</string>
+
+    <string name="create_title">Create your account</string>
+    <string name="create_subtitle">Pick a username and a 6-digit PIN you\'ll remember. No email needed.</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Enter your username and PIN to unlock.</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_pin">6-digit PIN</string>
+    <string name="hint_pin_confirm">Repeat PIN</string>
+    <string name="btn_create">Create account</string>
+    <string name="btn_unlock">Unlock</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_tasks">Tasks</string>
+    <string name="tab_focus">Focus</string>
+    <string name="tab_stats">Stats</string>
+    <string name="tab_more">More</string>
+
+    <string name="notif_channel_focus">Focus sessions</string>
+    <string name="notif_channel_reminders">Task reminders</string>
+    <string name="notif_channel_results">Results &amp; rewards</string>
+</resources>
