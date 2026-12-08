@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.FocusForge" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.White" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand</item>
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorPrimaryContainer">@color/brand_soft</item>
@@ -8,15 +8,15 @@
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/brand</item>
         <item name="android:navigationBarColor">@color/bg</item>
-        <item name="materialButtonStyle">@style/Widget.FocusForge.Button</item>
+        <item name="materialButtonStyle">@style/Widget.White.Button</item>
     </style>
 
-    <style name="Theme.FocusForge.Splash">
+    <style name="Theme.White.Splash">
         <item name="android:statusBarColor">@color/brand</item>
         <item name="android:windowBackground">@color/brand</item>
     </style>
 
-    <style name="Widget.FocusForge.Button" parent="Widget.Material3.Button">
+    <style name="Widget.White.Button" parent="Widget.Material3.Button">
         <item name="android:textSize">18sp</item>
         <item name="android:paddingTop">14dp</item>
         <item name="android:paddingBottom">14dp</item>

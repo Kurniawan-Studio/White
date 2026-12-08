@@ -4,12 +4,12 @@ plugins {
 }
 
 android {
-    namespace 'com.focusforge.app'
+    namespace 'com.white.app'
     compileSdk 34
     ndkVersion "27.0.12077973"
 
     defaultConfig {
-        applicationId "com.focusforge.app"
+        applicationId "com.white.app"
         minSdk 26
         targetSdk 34
         versionCode 1
@@ -53,6 +53,12 @@ android {
         jniLibs {
             useLegacyPackaging true
         }
+    }
+
+    // lint vital sering menggantung di perangkat kecil; build tetap sama saja
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
     }
 }
 

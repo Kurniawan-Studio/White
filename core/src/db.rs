@@ -3,7 +3,7 @@ use std::path::Path;
 
 pub fn open(dir: &Path) -> Result<Connection, String> {
     std::fs::create_dir_all(dir).map_err(|e| format!("mkdir: {e}"))?;
-    let db_path = dir.join("focusforge.db");
+    let db_path = dir.join("white.db");
     let conn = Connection::open(&db_path).map_err(|e| format!("open db: {e}"))?;
     conn.busy_timeout(std::time::Duration::from_secs(5))
         .map_err(|e| format!("busy_timeout: {e}"))?;

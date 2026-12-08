@@ -64,7 +64,7 @@ pub mod wasm {
         ptr
     }
 
-    /// Point the engine at a data directory (e.g. "/focusforge") before
+    /// Point the engine at a data directory (e.g. "/white") before
     /// the first `ff_call`. Returns 0 on success.
     #[no_mangle]
     pub extern "C" fn ff_init(dir: *const u8, dir_len: usize) -> i32 {

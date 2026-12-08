@@ -1,4 +1,4 @@
-package com.focusforge.app
+package com.white.app
 
 import android.graphics.Paint
 import android.view.LayoutInflater

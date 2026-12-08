@@ -211,51 +211,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
-name = "focusforge_android"
-version = "0.1.0"
-dependencies = [
- "focusforge_core",
- "jni",
- "serde_json",
-]
-
-[[package]]
-name = "focusforge_core"
-version = "0.1.0"
-dependencies = [
- "argon2",
- "chrono",
- "hex",
- "hmac",
- "rand",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2",
- "ureq",
-]
-
-[[package]]
-name = "focusforge_server"
-version = "0.1.0"
-dependencies = [
- "hex",
- "hmac",
- "rand",
- "serde",
- "serde_json",
- "sha2",
- "tiny_http",
-]
-
-[[package]]
-name = "focusforge_web"
-version = "0.1.0"
-dependencies = [
- "focusforge_core",
-]
-
-[[package]]
 name = "form_urlencoded"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1012,6 +967,51 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
 dependencies = [
  "unicode-ident",
+]
+
+[[package]]
+name = "white_android"
+version = "0.1.0"
+dependencies = [
+ "jni",
+ "serde_json",
+ "white_core",
+]
+
+[[package]]
+name = "white_core"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "chrono",
+ "hex",
+ "hmac",
+ "rand",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2",
+ "ureq",
+]
+
+[[package]]
+name = "white_server"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "hmac",
+ "rand",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tiny_http",
+]
+
+[[package]]
+name = "white_web"
+version = "0.1.0"
+dependencies = [
+ "white_core",
 ]
 
 [[package]]

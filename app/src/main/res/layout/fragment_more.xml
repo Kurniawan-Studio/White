@@ -282,7 +282,7 @@
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:layout_gravity="center"
-            android:text="FocusForge 1.0.0 • Rust core"
+            android:text="White 1.0.0 • Rust core"
             android:textColor="@color/text_secondary" android:textSize="12sp" />
 
         <View

@@ -1,5 +1,5 @@
-/* FocusForge web app
-   Talks to the Rust engine compiled to WebAssembly (focusforge.js).
+/* White web app
+   Talks to the Rust engine compiled to WebAssembly (white.js).
    Same dispatch table as the Android app: JSON in -> JSON out. */
 (function () {
   "use strict";
@@ -250,7 +250,7 @@
     const logo =
       '<div class="auth-logo"><svg width="24" height="24" viewBox="0 0 64 64">' +
       '<rect width="64" height="64" rx="8" fill="#16a34a"/>' +
-      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#ffffff"/></svg>FocusForge</div>';
+      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#ffffff"/></svg>White</div>';
     const err = error ? '<div class="auth-error">' + esc(error) + "</div>" : "";
 
     if (mode === "create") {
@@ -280,7 +280,7 @@
       const name = (S.lockUser || "kamu");
       el.innerHTML = logo +
         "<h1>Halo, " + esc(name) + "</h1>" +
-        '<p class="sub">Masukkan PIN untuk membuka FocusForge.</p>' +
+        '<p class="sub">Masukkan PIN untuk membuka White.</p>' +
         err +
         '<div class="field"><label>PIN</label><input id="fPin" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autofocus></div>' +
         '<button class="btn primary" id="goLogin">Buka</button>' +
@@ -303,10 +303,10 @@
             $("#modalOk").className = "btn danger";
             $("#modalOk").onclick = function () {
               try {
-                Mod.FS.unlink("/focusforge/focusforge.db");
+                Mod.FS.unlink("/white/white.db");
               } catch (e) {}
-              try { Mod.FS.unlink("/focusforge/focusforge.db-wal"); } catch (e) {}
-              try { Mod.FS.unlink("/focusforge/focusforge.db-shm"); } catch (e) {}
+              try { Mod.FS.unlink("/white/white.db-wal"); } catch (e) {}
+              try { Mod.FS.unlink("/white/white.db-shm"); } catch (e) {}
               persistNow();
               location.reload();
             };
@@ -539,7 +539,7 @@
       '<div class="stat-grid">' +
       '<div class="stat-box"><b>' + p.xp + '</b><span>Total XP</span></div>' +
       '<div class="stat-box"><b>' + p.level + '</b><span>Level</span></div>' +
-      '<div class="stat-box"><b>🔥 ' + p.streak + '</b><span>Streak (terbaik ' + p.best_streak + ")</span></div>" +
+      '<div class="stat-box"><b>' + p.streak + ' hari</b><span>Streak (terbaik ' + p.best_streak + ")</span></div>" +
       '<div class="stat-box"><b>' + (o.productivity_score || 0) + '</b><span>Skor hari ini</span></div>' +
       "</div>" +
 
@@ -939,11 +939,11 @@
     const msg = $("#bootMsg");
     try {
       msg.textContent = "MEMUAT MESIN RUST…";
-      Mod = await FocusForgeModule();
+      Mod = await WhiteModule();
 
-      try { Mod.FS.mkdir("/focusforge"); } catch (e) {}
+      try { Mod.FS.mkdir("/white"); } catch (e) {}
       try {
-        Mod.FS.mount(Mod.FS.filesystems.IDBFS, {}, "/focusforge");
+        Mod.FS.mount(Mod.FS.filesystems.IDBFS, {}, "/white");
       } catch (e) { console.warn("IDBFS gagal, pakai memori", e); }
 
       await new Promise(function (res) {
@@ -955,7 +955,7 @@
         } catch (e) { res(); }
       });
 
-      const dir = enc.encode("/focusforge");
+      const dir = enc.encode("/white");
       const dp = Mod._ff_alloc(dir.length);
       new Uint8Array(Mod.HEAPU8.buffer, dp, dir.length).set(dir);
       const rc = Mod._ff_init(dp, dir.length);
@@ -996,8 +996,8 @@
     el.innerHTML =
       '<div class="auth-logo"><svg width="24" height="24" viewBox="0 0 64 64">' +
       '<rect width="64" height="64" rx="8" fill="#16a34a"/>' +
-      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#ffffff"/></svg>FocusForge</div>' +
-      "<h1>Buka FocusForge</h1>" +
+      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#ffffff"/></svg>White</div>' +
+      "<h1>Buka White</h1>" +
       '<p class="sub">Masukkan nama dan PIN kamu.</p>' +
       '<div class="field"><label>Nama</label><input id="fUser" maxlength="24" autocomplete="username"></div>' +
       '<div class="field"><label>PIN</label><input id="fPin" class="pin" type="password" inputmode="numeric" maxlength="6"></div>' +

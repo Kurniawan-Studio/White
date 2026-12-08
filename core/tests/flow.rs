@@ -1,7 +1,7 @@
-//! End-to-end workflow tests for the FocusForge core engine.
+//! End-to-end workflow tests for the White core engine.
 //! These exercise the exact same `call()` entry point the Android app uses.
 
-use focusforge_core::call;
+use white_core::call;
 use serde_json::Value;
 
 fn j(s: &str) -> Value {
@@ -26,11 +26,11 @@ fn call_err(method: &str, args: &str) -> Value {
 
 #[test]
 fn full_user_workflow() {
-    let dir = std::env::temp_dir().join(format!("focusforge_test_{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("white_test_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
 
-    focusforge_core::init(dir.to_str().unwrap()).expect("init");
+    white_core::init(dir.to_str().unwrap()).expect("init");
 
     // --- account lifecycle ---
     let st = call_ok("account.status", "{}");
@@ -193,7 +193,7 @@ fn full_user_workflow() {
 
     // --- persistence: fresh engine over the same dir keeps everything ---
     // (can't re-init the global state in-process, so verify via DB contents)
-    let db_path = dir.join("focusforge.db");
+    let db_path = dir.join("white.db");
     assert!(db_path.exists(), "database file must persist");
 
     // Unknown method returns a clean error.

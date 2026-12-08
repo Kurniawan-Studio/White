@@ -1,4 +1,4 @@
-package com.focusforge.app
+package com.white.app
 
 import android.app.Notification
 import android.app.Service
@@ -60,7 +60,7 @@ class MonitorService : Service() {
     override fun onCreate() {
         super.onCreate()
         wm = getSystemService(WindowManager::class.java)
-        startForeground(1, buildNotification("FocusForge is watching", "Ready"))
+        startForeground(1, buildNotification("White is watching", "Ready"))
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -102,10 +102,10 @@ class MonitorService : Service() {
                 st.optBoolean("completed", false)
             )
             NotifHelper.scheduleTaskReminders(this)
-            updateNotification("FocusForge", "Session finished — nice work")
+            updateNotification("White", "Session finished — nice work")
         } else {
             focusActive = false
-            updateNotification("FocusForge", "Monitoring active")
+            updateNotification("White", "Monitoring active")
         }
     }
 
@@ -255,7 +255,7 @@ class MonitorService : Service() {
         NotifHelper.post(
             this, 3001, "reminders",
             "Screen-time access needed",
-            "Tap to grant Usage Access so FocusForge can track time and block distractions."
+            "Tap to grant Usage Access so White can track time and block distractions."
         )
     }
 
@@ -348,7 +348,7 @@ class MonitorService : Service() {
             NotifHelper.post(
                 this, 3002, "reminders",
                 "Blocking needs permission",
-                "Allow \"Display over other apps\" for FocusForge to block distractions."
+                "Allow \"Display over other apps\" for White to block distractions."
             )
         }
     }

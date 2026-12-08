@@ -1,4 +1,4 @@
-package com.focusforge.app
+package com.white.app
 
 import android.app.AlarmManager
 import android.app.Notification
@@ -17,7 +17,7 @@ object NotifHelper {
     private const val REMINDER_BASE = 5000
 
     fun prefs(ctx: Context): SharedPreferences =
-        ctx.getSharedPreferences("focusforge", Context.MODE_PRIVATE)
+        ctx.getSharedPreferences("white", Context.MODE_PRIVATE)
 
     private fun mgr(ctx: Context): NotificationManager =
         ctx.getSystemService(NotificationManager::class.java)

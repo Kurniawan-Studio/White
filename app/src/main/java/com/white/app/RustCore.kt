@@ -1,4 +1,4 @@
-package com.focusforge.app
+package com.white.app
 
 import org.json.JSONObject
 
@@ -10,7 +10,7 @@ import org.json.JSONObject
  */
 object RustCore {
     init {
-        System.loadLibrary("focusforge_core")
+        System.loadLibrary("white_core")
     }
 
     private external fun nativeInit(dataDir: String): String

@@ -1,4 +1,4 @@
-package com.focusforge.app
+package com.white.app
 
 import android.content.Intent
 import android.os.Bundle

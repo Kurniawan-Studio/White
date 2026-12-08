@@ -1,5 +1,5 @@
 /* E2E web app: browser (jsdom) -> API Vercel (api/*) -> tiruan PostgREST Supabase.
-   Menjalankan aplikasi web FocusForge yang sungguhan (WASM asli), termasuk
+   Menjalankan aplikasi web White yang sungguhan (WASM asli), termasuk
    alur sambung server -> sinkron -> papan peringkat, lalu reload untuk
    memastikan data harian bertahan.
 
@@ -33,10 +33,10 @@ async function waitFor(fn, ms = 20000) {
 /* ---------------- tiruan PostgREST Supabase ---------------- */
 function makeSupabaseMock() {
   const tables = {
-    ff_users: { pk: "username", rows: [] },
-    ff_tokens: { pk: "token", rows: [] },
-    ff_state: { pk: "username", rows: [] },
-    ff_leaderboard: { pk: "name", rows: [] }
+    white_users: { pk: "username", rows: [] },
+    white_tokens: { pk: "token", rows: [] },
+    white_state: { pk: "username", rows: [] },
+    white_leaderboard: { pk: "name", rows: [] }
   };
   function reply(status, data) {
     return {

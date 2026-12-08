@@ -2,7 +2,7 @@
   "outputDirectory": "docs",
   "headers": [
     {
-      "source": "/focusforge.wasm",
+      "source": "/white.wasm",
       "headers": [{ "key": "Content-Type", "value": "application/wasm" }]
     }
   ]

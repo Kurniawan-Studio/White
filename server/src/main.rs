@@ -1,6 +1,6 @@
-//! FocusForge sync + global leaderboard server.
+//! White sync + global leaderboard server.
 //!
-//! Run:  focusforge_server [port]   (default 8080, data in ./focusforge_server_data.json)
+//! Run:  white_server [port]   (default 8080, data in ./white_server_data.json)
 //!
 //! Auth never sees the PIN: the client sends a salted Argon2 verifier once at
 //! register, then proves knowledge of the verifier with HMAC-SHA256 over a
@@ -50,7 +50,7 @@ fn now_secs() -> u64 {
 
 fn store() -> &'static Mutex<Store> {
     STORE.get_or_init(|| {
-        let path = DATA_FILE.get().cloned().unwrap_or_else(|| "focusforge_server_data.json".into());
+        let path = DATA_FILE.get().cloned().unwrap_or_else(|| "white_server_data.json".into());
         let store = std::fs::read_to_string(&path)
             .ok()
             .and_then(|s| serde_json::from_str(&s).ok())
@@ -60,7 +60,7 @@ fn store() -> &'static Mutex<Store> {
 }
 
 fn save(s: &Store) {
-    let path = DATA_FILE.get().cloned().unwrap_or_else(|| "focusforge_server_data.json".into());
+    let path = DATA_FILE.get().cloned().unwrap_or_else(|| "white_server_data.json".into());
     if let Ok(text) = serde_json::to_string(s) {
         let tmp = format!("{path}.tmp");
         if std::fs::write(&tmp, &text).is_ok() {
@@ -105,7 +105,7 @@ fn hmac_hex(key: &[u8], msg: &str) -> String {
 fn route(store: &mut Store, url: &str, body: Value) -> (u16, Value) {
     let path = url.split('?').next().unwrap_or("/");
     match path {
-        "/api/health" => (200, json!({"ok": true, "service": "focusforge", "time": now_secs()})),
+        "/api/health" => (200, json!({"ok": true, "service": "white", "time": now_secs()})),
 
         "/api/register" => {
             let username = body["username"].as_str().unwrap_or("").trim().to_string();
@@ -250,12 +250,12 @@ fn main() {
         .and_then(|p| p.parse().ok())
         .unwrap_or(8080);
     let _ = DATA_FILE.set(
-        std::env::var("FOCUSFORGE_DATA")
-            .unwrap_or_else(|_| "focusforge_server_data.json".into()),
+        std::env::var("WHITE_DATA")
+            .unwrap_or_else(|_| "white_server_data.json".into()),
     );
 
     let server = Server::http(("0.0.0.0", port)).expect("bind port");
-    println!("FocusForge server listening on http://0.0.0.0:{port}");
+    println!("White server listening on http://0.0.0.0:{port}");
 
     for incoming in server.incoming_requests() {
         let mut req = incoming;

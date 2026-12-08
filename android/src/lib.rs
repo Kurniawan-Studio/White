@@ -1,9 +1,9 @@
 //! JNI bridge for the Android app.
 //!
 //! Kotlin calls `nativeInit` / `nativeCall`; everything else lives in
-//! `focusforge_core` (shared with the web build).
+//! `white_core` (shared with the web build).
 
-use focusforge_core::{call, init};
+use white_core::{call, init};
 use jni::objects::{JClass, JString};
 use jni::JNIEnv;
 use serde_json::json;
@@ -15,7 +15,7 @@ fn jstr_to_string(env: &mut JNIEnv, s: &JString) -> String {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_focusforge_app_RustCore_nativeInit<'local>(
+pub extern "system" fn Java_com_white_app_RustCore_nativeInit<'local>(
     env: &mut JNIEnv<'local>,
     _class: JClass<'local>,
     data_dir: JString<'local>,
@@ -30,7 +30,7 @@ pub extern "system" fn Java_com_focusforge_app_RustCore_nativeInit<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_focusforge_app_RustCore_nativeCall<'local>(
+pub extern "system" fn Java_com_white_app_RustCore_nativeCall<'local>(
     env: &mut JNIEnv<'local>,
     _class: JClass<'local>,
     method: JString<'local>,

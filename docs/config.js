@@ -2,6 +2,6 @@
 window.FF_CONFIG = {
   // Saat di-host di Vercel, "/api" langsung menunjuk ke fungsi di folder api/.
   // Kalau situsnya dihosting di tempat lain (mis. GitHub Pages), isi URL
-  // lengkap proyek Vercel kamu, mis. "https://focusforge.vercel.app/api".
+  // lengkap proyek Vercel kamu, mis. "https://white.vercel.app/api".
   apiBase: "/api"
 };

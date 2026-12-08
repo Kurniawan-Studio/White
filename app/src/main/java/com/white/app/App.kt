@@ -1,4 +1,4 @@
-package com.focusforge.app
+package com.white.app
 
 import android.app.Application
 import android.app.NotificationChannel
@@ -12,7 +12,7 @@ class App : Application() {
         val init = RustCore.init(filesDir.absolutePath)
         if (!init.optBoolean("ok", false)) {
             // Surface the real reason once; UI screens show a locked/error state.
-            android.util.Log.e("FocusForge", "Rust init failed: ${init.optString("error")}")
+            android.util.Log.e("White", "Rust init failed: ${init.optString("error")}")
         }
         // Let strict mode know our own package so it never blocks ourselves.
         RustCore.call(

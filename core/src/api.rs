@@ -24,7 +24,7 @@ pub fn dispatch(conn: &rusqlite::Connection, method: &str, args: &Value) -> Resu
         // ---------- account ----------
         "app.info" => Ok(json!({
             "ok": true,
-            "name": "FocusForge",
+            "name": "White",
             "version": env!("CARGO_PKG_VERSION"),
             "engine": "rust",
         })),

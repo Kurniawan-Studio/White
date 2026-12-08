@@ -1,5 +1,5 @@
 
-var FocusForgeModule = (() => {
+var WhiteModule = (() => {
   var _scriptName = typeof document != 'undefined' ? document.currentScript?.src : undefined;
   if (typeof __filename != 'undefined') _scriptName = _scriptName || __filename;
   return (
@@ -608,7 +608,7 @@ function createExportWrapper(name, nargs) {
 // include: runtime_exceptions.js
 // end include: runtime_exceptions.js
 function findWasmBinary() {
-    var f = 'focusforge.wasm';
+    var f = 'white.wasm';
     if (!isDataURI(f)) {
       return locateFile(f);
     }
@@ -6879,6 +6879,6 @@ for (const prop of Object.keys(Module)) {
 );
 })();
 if (typeof exports === 'object' && typeof module === 'object')
-  module.exports = FocusForgeModule;
+  module.exports = WhiteModule;
 else if (typeof define === 'function' && define['amd'])
-  define([], () => FocusForgeModule);
+  define([], () => WhiteModule);

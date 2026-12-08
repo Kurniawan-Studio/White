@@ -23,10 +23,10 @@ function t(name, cond, extra) {
 
 function makeSupabaseMock() {
   const tables = {
-    ff_users: { pk: "username", rows: [] },
-    ff_tokens: { pk: "token", rows: [] },
-    ff_state: { pk: "username", rows: [] },
-    ff_leaderboard: { pk: "name", rows: [] }
+    white_users: { pk: "username", rows: [] },
+    white_tokens: { pk: "token", rows: [] },
+    white_state: { pk: "username", rows: [] },
+    white_leaderboard: { pk: "name", rows: [] }
   };
 
   function reply(status, data) {

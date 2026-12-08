@@ -1,4 +1,4 @@
-use focusforge_core::sync;
+use white_core::sync;
 
 /// Golden vector — the exact same verifier/nonce pair is asserted in the JS
 /// test (test/api.test.js), so the Rust client and the browser client can
