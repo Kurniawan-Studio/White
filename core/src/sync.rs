@@ -88,14 +88,7 @@ fn authenticate(conn: &Connection, pin: &str) -> Result<String, String> {
         .ok_or_else(|| "server: missing nonce".to_string())?
         .to_string();
     let (_salt, verifier) = crate::account::sync_material(conn, pin)?;
-
-    let key = Sha256::digest(verifier.as_bytes());
-    let mac = {
-        use hmac::{Hmac, Mac};
-        let mut m = Hmac::<Sha256>::new_from_slice(&key).map_err(|e| e.to_string())?;
-        m.update(nonce.as_bytes());
-        hex::encode(m.finalize().into_bytes())
-    };
+    let mac = proof_mac(&verifier, &nonce);
 
     let resp = post(
         &format!("{url}/api/respond"),
@@ -112,6 +105,26 @@ fn authenticate(conn: &Connection, pin: &str) -> Result<String, String> {
         .to_string();
     crate::db::setting_set(conn, "server_token", &token)?;
     Ok(token)
+}
+
+/// Proof sent to the server: HMAC-SHA256(key = SHA256(verifier), nonce).
+///
+/// The verifier never leaves the device in the clear — this proof is what the
+/// server checks, and the web build computes the exact same bytes in JS.
+pub fn proof_mac(verifier: &str, nonce: &str) -> String {
+    use hmac::{Hmac, Mac};
+    let key = Sha256::digest(verifier.as_bytes());
+    let mut m = Hmac::<Sha256>::new_from_slice(&key).expect("hmac key");
+    m.update(nonce.as_bytes());
+    hex::encode(m.finalize().into_bytes())
+}
+
+/// Expose the sync material (salt + Argon2 verifier) to JS clients that run
+/// the HTTP handshake themselves — the browser build has no sockets.
+/// Requires the correct PIN, and only works while the session is unlocked.
+pub fn material(conn: &Connection, pin: &str) -> Result<Value, String> {
+    let (salt, verifier) = crate::account::sync_material(conn, pin)?;
+    Ok(json!({"ok": true, "salt": salt, "verifier": verifier}))
 }
 
 fn token(conn: &Connection) -> Result<String, String> {

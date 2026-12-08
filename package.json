@@ -1,0 +1,15 @@
+{
+  "name": "focusforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FocusForge — landing page (docs/), web app (WASM), dan API Vercel + Supabase (api/)",
+  "scripts": {
+    "test": "node test/api.test.js && node test/webapp.test.js",
+    "test:api": "node test/api.test.js",
+    "test:web": "node test/webapp.test.js"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^26.0.0"
+  }
+}

@@ -3,137 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FocusForge — mesin fokus, tugas, dan kebiasaan</title>
-<meta name="description" content="FocusForge: aplikasi produktivitas dengan mesin Rust — tugas berdeadline, mode fokus bercooldown, strict mode, XP, streak, dan papan peringkat. Offline dulu, sync kemudian. Unduh APK atau pakai langsung di web.">
+<title>FocusForge — aplikasi fokus, tugas, dan kebiasaan</title>
+<meta name="description" content="FocusForge: tugas berdeadline, mode fokus dengan cooldown, strict mode, XP, streak, dan papan peringkat. Mesin Rust, jalan luring, tanpa akun email. Unduh APK atau pakai langsung di web.">
 <meta property="og:title" content="FocusForge — fokus itu sistem, bukan bakat">
 <meta property="og:description" content="Tugas, mode fokus, strict mode, XP & streak. Mesin Rust, jalan luring, tanpa akun email.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="grain"></div>
 
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="#">
-      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#131318"/>
-        <path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#7C6CF6"/>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="8" fill="#16a34a"/>
+        <path d="M34 12 L20 35 h11 l-3 17 L44 27 h-12 z" fill="#ffffff"/>
       </svg>
       FocusForge
     </a>
     <nav class="nav-links">
       <a href="#fitur">Fitur</a>
       <a href="#cara">Cara pakai</a>
-      <a href="#mesin">Di dalam mesin</a>
+      <a href="#mesin">Cara kerja</a>
       <a href="#unduh">Unduh</a>
     </nav>
-    <a class="btn btn-ghost btn-sm" href="app.html">Buka Web App</a>
+    <a class="btn btn-ghost btn-sm" href="app.html">Buka web app</a>
   </div>
 </header>
 
 <main>
-  <!-- ================= HERO ================= -->
+  <!-- HERO -->
   <section class="wrap hero">
     <div class="hero-copy">
-      <p class="eyebrow">Mesin Rust · Offline-first · Tanpa email</p>
-      <h1>Fokus itu<br>bukan bakat.<br><em>Itu sistem.</em></h1>
+      <p class="eyebrow">Mesin Rust · jalan luring · tanpa email</p>
+      <h1>Fokus itu bukan bakat.<br>Itu sistem.</h1>
       <p class="lead">
         FocusForge mengubah niat jadi tugas berhitung mundur, tugas jadi XP,
-        dan XP jadi kebiasaan — dengan mode fokus yang punya cooldown,
-        strict mode yang benar-benar memaksa, dan pengingat yang tidak bisa
-        kamu cuekin.
+        dan XP jadi kebiasaan. Ada mode fokus dengan cooldown, strict mode yang
+        benar-benar memaksa, dan pengingat yang tidak bisa kamu cuekin.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="download/FocusForge-1.0.0.apk">
-          Unduh APK <span class="meta">8,2 MB</span>
-        </a>
-        <a class="btn btn-ghost" href="app.html">Coba di web — tanpa install →</a>
+        <a class="btn btn-primary" href="download/FocusForge-1.0.0.apk">Unduh APK <span class="meta">8,2 MB</span></a>
+        <a class="btn btn-ghost" href="app.html">Coba di web</a>
       </div>
       <ul class="hero-meta">
-        <li>Android 8.0+</li>
-        <li>PIN 6 digit, tanpa akun email</li>
-        <li>Tanpa iklan · tanpa pelacak</li>
+        <li>Android 8.0 ke atas</li>
+        <li>PIN 6 digit</li>
+        <li>Tanpa iklan</li>
         <li>Sumber terbuka</li>
       </ul>
     </div>
 
-    <div class="preview">
+    <div>
       <div class="phone">
-        <iframe src="app.html" title="Pratinjau langsung aplikasi FocusForge" loading="eager"></iframe>
+        <iframe src="app.html" title="Pratinjau aplikasi FocusForge" loading="eager"></iframe>
       </div>
-      <p class="caption"><b>● live</b> — pratinjau ini aplikasi aslinya, mesin Rust yang sama.</p>
+      <p class="caption"><b>●</b> pratinjau langsung — ini aplikasi aslinya, bukan gambar.</p>
     </div>
   </section>
 
-  <!-- ================= TICKER ================= -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Tugas &amp; deadline</span><span>Mode fokus + cooldown</span><span>Strict mode</span>
-      <span>XP &amp; level</span><span>Streak harian</span><span>12 pencapaian</span>
-      <span>Misi harian</span><span>Skor produktivitas</span><span>Papan peringkat</span>
-      <span>SQLite lokal</span><span>Argon2id</span><span>Sinkronisasi opsional</span>
-      <span>Tugas &amp; deadline</span><span>Mode fokus + cooldown</span><span>Strict mode</span>
-      <span>XP &amp; level</span><span>Streak harian</span><span>12 pencapaian</span>
-      <span>Misi harian</span><span>Skor produktivitas</span><span>Papan peringkat</span>
-      <span>SQLite lokal</span><span>Argon2id</span><span>Sinkronisasi opsional</span>
+  <!-- ANGKA -->
+  <div class="wrap" style="padding-left:0;padding-right:0">
+    <div class="stats">
+      <div class="stat"><b>1</b><span>mesin Rust untuk Android dan web</span></div>
+      <div class="stat"><b>3</b><span>ABI: arm64, armv7, x86_64</span></div>
+      <div class="stat"><b>12</b><span>pencapaian untuk dibuka</span></div>
+      <div class="stat"><b>0</b><span>iklan, pelacak, akun email</span></div>
     </div>
   </div>
 
-  <!-- ================= STATS ================= -->
-  <section class="wrap" style="padding:0">
-    <div class="stats">
-      <div class="stat"><b>1<i>engine</i></b><span>Rust dipakai di Android &amp; web</span></div>
-      <div class="stat"><b>3</b><span>ABI: arm64 · armv7 · x86_64</span></div>
-      <div class="stat"><b>12</b><span>Pencapaian untuk dibuka</span></div>
-      <div class="stat"><b>0</b><span>Iklan, pelacak, akun email</span></div>
-    </div>
-  </section>
-
-  <!-- ================= FITUR ================= -->
+  <!-- FITUR -->
   <section class="section" id="fitur">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-no">01 / FITUR</div>
-        <div>
-          <h2>Yang benar-benar jalan,<br>bukan sekadar tampilan</h2>
-          <p>Setiap fitur di bawah ini memanggil mesin yang sama — diuji lewat alur uji
-             integrasi penuh: buka akun, kelola tugas, jalankan sesi fokus, kunci mode ketat,
-             jalankan rutinitas, sampai skor dan pencapaian.</p>
-        </div>
+      <div class="sec-head">
+        <span class="sec-no">01 — Fitur</span>
+        <h2>Yang benar-benar jalan</h2>
+        <p>Semua fitur di bawah ini memanggil mesin yang sama dan diuji lewat satu alur
+           uji integrasi penuh: buka akun, kelola tugas, jalankan sesi fokus, kunci mode
+           ketat, jalankan rutinitas, sampai skor dan pencapaian.</p>
       </div>
 
-      <div class="feature-grid reveal">
+      <div class="feature-grid">
         <div class="feature">
           <div class="fno">01</div>
           <h3>Tugas berhitung mundur</h3>
-          <p>Batas waktu, prioritas, catatan, dan pengingat lokal. Tugas lewat waktunya
-             terlihat jelas, bukan tersembunyi di antara tugas lain.</p>
+          <p>Batas waktu, prioritas, catatan, dan pengingat lokal. Tugas yang lewat
+             waktunya terlihat jelas, bukan tersembunyi.</p>
           <span class="tag">pengingat notifikasi</span>
         </div>
         <div class="feature">
           <div class="fno">02</div>
           <h3>Mode fokus + cooldown</h3>
-          <p>Sesi 15/25/50 menit. Menghentikan sesi lebih awal kena penalti dan
-             cooldown — jadi "berhenti sebentar" tidak lagi jadi pelarian mudah.</p>
+          <p>Sesi 15, 25, atau 50 menit. Berhenti sebelum waktunya kena penalti dan
+             cooldown, jadi "nanti dulu" tidak lagi mudah.</p>
           <span class="tag">timer nyata</span>
         </div>
         <div class="feature">
           <div class="fno">03</div>
           <h3>Strict mode</h3>
-          <p>Blokir aplikasi yang kamu daftarkan selama sesi fokus. Di web,
-             berpindah tab pun terhitung pelanggaran dan dicatat di sesi.</p>
+          <p>Blokir aplikasi pilihanmu selama sesi fokus. Di web, berpindah tab juga
+             tercatat sebagai pelanggaran.</p>
           <span class="tag">anti-kabur</span>
         </div>
         <div class="feature">
           <div class="fno">04</div>
-          <h3>XP, level &amp; streak</h3>
+          <h3>XP, level, streak</h3>
           <p>Selesaikan tugas, dapat XP, naik level, jaga rentetan harian.
-             Hari yang terlewat terlihat — dan itu memang sengaja.</p>
+             Hari yang terlewat tetap terlihat.</p>
           <span class="tag">12 pencapaian</span>
         </div>
         <div class="feature">
@@ -145,41 +122,39 @@
         </div>
         <div class="feature">
           <div class="fno">06</div>
-          <h3>Papan peringkat global</h3>
-          <p>Skor dikirim ke server ringan saat kamu menyambungkannya.
-             Tanpa server pun aplikasi tetap jalan penuh — semua data di perangkat.</p>
+          <h3>Papan peringkat</h3>
+          <p>Skor dikirim ke Supabase lewat API Vercel. Semua data lain tetap di
+             perangkat kamu — server hanya untuk papan peringkat.</p>
           <span class="tag">opsional</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= CARA PAKAI ================= -->
+  <!-- CARA PAKAI -->
   <section class="section" id="cara">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-no">02 / CARA PAKAI</div>
-        <div>
-          <h2>Tiga langkah, lalu lupa<br>soal aplikasinya</h2>
-          <p>Antarmukanya sengaja dibuat besar dan pendek: anak-anak dan
-             orang tua yang tidak terbiasa aplikasi pun bisa langsung jalan.</p>
-        </div>
+      <div class="sec-head">
+        <span class="sec-no">02 — Cara pakai</span>
+        <h2>Tiga langkah</h2>
+        <p>Antarmukanya sengaja dibuat besar dan pendek, supaya anak-anak dan orang tua
+           yang tidak terbiasa aplikasi bisa langsung jalan.</p>
       </div>
 
-      <div class="steps-grid reveal">
+      <div class="steps-grid">
         <div class="step">
           <b>1</b>
           <h3>Buat PIN 6 digit</h3>
-          <p>Tidak ada email, tidak ada nomor telepon, tidak ada formulir.
-             PIN di-hash dengan Argon2id dan tidak pernah disimpan mentah.</p>
-          <div class="note">≈ 10 detik</div>
+          <p>Tidak ada email, tidak ada nomor telepon. PIN di-hash dengan Argon2id
+             dan tidak pernah disimpan mentah.</p>
+          <div class="note">sekitar 10 detik</div>
         </div>
         <div class="step">
           <b>2</b>
           <h3>Tulis satu tugas</h3>
-          <p>Beri nama, pilih prioritas, tentukan batas waktu. Hitung mundur
-             dan pengingatnya menyala sendiri.</p>
-          <div class="note">1 ketukan untuk menambah</div>
+          <p>Beri nama, pilih prioritas, tentukan batas waktu. Hitung mundur dan
+             pengingatnya menyala sendiri.</p>
+          <div class="note">satu ketukan untuk menambah</div>
         </div>
         <div class="step">
           <b>3</b>
@@ -192,132 +167,114 @@
     </div>
   </section>
 
-  <!-- ================= MESIN ================= -->
+  <!-- CARA KERJA -->
   <section class="section" id="mesin">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-no">03 / DI DALAM MESIN</div>
-        <div>
-          <h2>Satu mesin Rust,<br>dua tempat berjalan</h2>
-          <p>Logika — bukan cuma tampilan — ditulis sekali dalam Rust lalu
-             dikompilasi menjadi pustaka native untuk Android dan modul WebAssembly
-             untuk browser. SQLite, Argon2id, dan seluruh aturan gamifikasi
-             berjalan persis sama di keduanya.</p>
-        </div>
+      <div class="sec-head">
+        <span class="sec-no">03 — Cara kerja</span>
+        <h2>Satu mesin Rust, dua tempat berjalan</h2>
+        <p>Logikanya ditulis sekali dalam Rust, lalu dikompilasi jadi pustaka native
+           untuk Android dan WebAssembly untuk browser. Basis data SQLite, Argon2id,
+           dan seluruh aturan gamifikasi berjalan sama persis di keduanya.</p>
       </div>
 
-      <div class="engine-grid reveal">
+      <div class="engine-grid">
         <div class="engine-copy">
           <p>
-            Aplikasi Android memanggil satu pintu masuk tunggal
-            <code>nativeCall(method, argsJson)</code>; web memanggil
-            <code>ff_call</code>. Di belakangnya ada satu basis kode:
-            basis data SQLite lokal, transaksi yang aman, dan aturan XP,
-            cooldown, serta strict mode yang tidak bisa dibantai dari UI.
+            Aplikasi Android memanggil satu pintu masuk:
+            <code>nativeCall(method, argsJson)</code>. Web memanggil
+            <code>ff_call</code>. Di belakangnya ada satu basis kode dan satu
+            basis data lokal.
           </p>
           <p>
-            Tidak ada server yang menyimpan hidupmu. Sinkronisasi dan papan
-            peringkat adalah pilihan, bukan syarat aplikasinya hidup.
+            Tidak ada server yang menyimpan data harianmu. Server (Supabase)
+            hanya dipakai untuk papan peringkat, dan itu pun opsional.
           </p>
           <div class="chips">
-            <span class="chip">rusqlite (bundled)</span>
+            <span class="chip">rusqlite</span>
             <span class="chip">Argon2id</span>
             <span class="chip">HMAC-SHA256</span>
-            <span class="chip">chrono</span>
-            <span class="chip">tiny_http</span>
-            <span class="chip">JNI / NDK</span>
+            <span class="chip">JNI + NDK</span>
             <span class="chip">WebAssembly</span>
+            <span class="chip">Supabase</span>
           </div>
         </div>
 
-        <div class="term" aria-hidden="true">
-          <div class="term-bar"><i></i><i></i><i></i></div>
+        <div class="term">
+          <div class="term-bar">contoh panggilan mesin</div>
           <div class="term-body">
 <div class="row"><span class="c"># satu mesin, dipanggil dari mana saja</span></div>
-<div class="row"><span class="k">ff_call</span>("focus.start", {<span class="k">"minutes"</span>:<span class="n">25</span>, <span class="k">"strict"</span>:<span class="n">true</span>})</div>
-<div class="row">→ {<span class="k">"ok"</span>:<span class="s">true</span>, <span class="k">"active"</span>:<span class="s">true</span>, <span class="k">"remaining"</span>:<span class="n">1500</span>}</div>
-<div class="row">&nbsp;</div>
-<div class="row"><span class="k">ff_call</span>("tasks.create", {<span class="k">"title"</span>:<span class="s">"PR matematika"</span>, <span class="k">"priority"</span>:<span class="n">3</span>})</div>
-<div class="row">→ {<span class="k">"ok"</span>:<span class="s">true</span>, <span class="k">"id"</span>:<span class="n">7</span>}</div>
-<div class="row">&nbsp;</div>
-<div class="row"><span class="k">ff_call</span>("tasks.complete", {<span class="k">"id"</span>:<span class="n">7</span>})</div>
-<div class="row">→ {<span class="k">"xp_gained"</span>:<span class="n">20</span>, <span class="k">"achievements"</span>:[<span class="s">"First Step"</span>]}</div>
-<div class="row">&nbsp;</div>
-<div class="row"><span class="k">ff_call</span>("strict.check", {<span class="k">"pkg"</span>:<span class="s">"com.social.app"</span>})</div>
-<div class="row">→ {<span class="k">"blocked"</span>:<span class="s">true</span>, <span class="k">"reason"</span>:<span class="s">"focus session"</span>}</div>
+<div class="row"><span class="k">ff_call</span>("focus.start", {<span class="k">"minutes"</span>: <span class="n">25</span>, <span class="k">"strict"</span>: <span class="n">true</span>})</div>
+<div class="row">→ {<span class="k">"ok"</span>: <span class="s">true</span>, <span class="k">"remaining"</span>: <span class="n">1500</span>}</div>
+<div class="row"> </div>
+<div class="row"><span class="k">ff_call</span>("tasks.create", {<span class="k">"title"</span>: <span class="s">"PR matematika"</span>, <span class="k">"priority"</span>: <span class="n">3</span>})</div>
+<div class="row">→ {<span class="k">"ok"</span>: <span class="s">true</span>, <span class="k">"id"</span>: <span class="n">7</span>}</div>
+<div class="row"> </div>
+<div class="row"><span class="k">ff_call</span>("tasks.complete", {<span class="k">"id"</span>: <span class="n">7</span>})</div>
+<div class="row">→ {<span class="k">"xp_gained"</span>: <span class="n">20</span>, <span class="k">"achievements"</span>: [<span class="s">"First Step"</span>]}</div>
+<div class="row"> </div>
+<div class="row"><span class="k">ff_call</span>("strict.check", {<span class="k">"pkg"</span>: <span class="s">"com.social.app"</span>})</div>
+<div class="row">→ {<span class="k">"blocked"</span>: <span class="s">true</span>}</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= UNDUH ================= -->
+  <!-- UNDUH -->
   <section class="section" id="unduh">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-no">04 / MULAI</div>
-        <div>
-          <h2>Dua cara memakainya</h2>
-          <p>Pilih mana pun — mesinnya sama. Data kamu tetap di perangkat.</p>
-        </div>
+      <div class="sec-head">
+        <span class="sec-no">04 — Mulai</span>
+        <h2>Dua cara memakainya</h2>
+        <p>Pilih mana pun. Mesinnya sama, data harian tetap di perangkat kamu.</p>
       </div>
 
-      <div class="dl-grid reveal">
+      <div class="dl-grid">
         <div class="dl-card hot">
-          <div class="kicker">Pilihan 1 · Untuk HP</div>
+          <div class="kicker">Pilihan 1 — untuk HP</div>
           <h3>Unduh APK</h3>
-          <p>Notifikasi pengingat, pelacak waktu layar, dan pemblokir aplikasi
-             hanya bisa jalan penuh di Android. Unduh, buka, buat PIN — selesai.</p>
+          <p>Pengingat lewat notifikasi, pelacak waktu layar, dan pemblokir aplikasi
+             hanya bisa jalan penuh di Android. Unduh, buka, buat PIN, selesai.</p>
           <ul class="dl-specs">
             <li><span>Versi</span><span>1.0.0</span></li>
             <li><span>Ukuran</span><span>8,2 MB</span></li>
             <li><span>Minimal</span><span>Android 8.0 (API 26)</span></li>
-            <li><span>ABI</span><span>arm64 · armv7 · x86_64</span></li>
-            <li><span>Tanda tangan</span><span>debug key</span></li>
+            <li><span>ABI</span><span>arm64, armv7, x86_64</span></li>
           </ul>
-          <a class="btn btn-primary" href="download/FocusForge-1.0.0.apk" download>
-            Unduh FocusForge-1.0.0.apk
-          </a>
+          <a class="btn btn-primary" href="download/FocusForge-1.0.0.apk" download>Unduh FocusForge-1.0.0.apk</a>
         </div>
 
         <div class="dl-card">
-          <div class="kicker">Pilihan 2 · Untuk browser</div>
+          <div class="kicker">Pilihan 2 — untuk browser</div>
           <h3>Pakai di web</h3>
-          <p>Buka aplikasinya langsung di halaman ini — tanpa install, tanpa akun.
-             Basis datanya disimpan di browser kamu (IndexedDB) lewat WASM yang
-             sama persis dengan versi Android.</p>
+          <p>Buka aplikasinya langsung di halaman ini, tanpa install dan tanpa akun.
+             Basis datanya disimpan di browser kamu lewat WebAssembly yang sama
+             dengan versi Android.</p>
           <ul class="dl-specs">
             <li><span>Install</span><span>tidak perlu</span></li>
             <li><span>Data</span><span>tersimpan di browser</span></li>
-            <li><span>Mode ketat</span><span>pelanggaran pindah tab</span></li>
-            <li><span>Engine</span><span>WebAssembly · Rust</span></li>
+            <li><span>Mode ketat</span><span>deteksi pindah tab</span></li>
+            <li><span>Papan peringkat</span><span>Supabase + Vercel</span></li>
           </ul>
-          <a class="btn btn-ghost" href="app.html">Buka FocusForge di web →</a>
+          <a class="btn btn-ghost" href="app.html">Buka FocusForge di web</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div>© 2026 FocusForge — dibangun dengan Rust, tanpa pelacak.</div>
+      <div>© 2026 FocusForge. Dibangun dengan Rust, tanpa pelacak.</div>
       <div class="footer-links">
-        <a href="app.html">Web App</a>
+        <a href="app.html">Web app</a>
         <a href="download/FocusForge-1.0.0.apk">APK</a>
         <a href="#fitur">Fitur</a>
-        <a href="https://github.com/" rel="noopener">Sumber</a>
+        <a href="https://github.com/" rel="noopener">Kode sumber</a>
       </div>
     </div>
   </footer>
 </main>
 
-<script>
-  // reveal-on-scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 </body>
 </html>

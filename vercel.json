@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "docs",
+  "headers": [
+    {
+      "source": "/focusforge.wasm",
+      "headers": [{ "key": "Content-Type", "value": "application/wasm" }]
+    }
+  ]
+}

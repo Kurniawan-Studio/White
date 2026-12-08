@@ -6,9 +6,6 @@
 <title>FocusForge — Web App</title>
 <meta name="description" content="FocusForge di browser: tugas, mode fokus, strict mode, XP dan streak — mesin Rust (WebAssembly), data tersimpan di perangkat kamu.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
@@ -18,7 +15,7 @@
   <!-- boot -->
   <div id="boot">
     <div class="bolt">
-      <svg width="30" height="30" viewBox="0 0 64 64"><path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#7C6CF6"/></svg>
+      <svg width="28" height="28" viewBox="0 0 64 64"><path d="M34 12 L20 35 h11 l-3 17 L44 27 h-12 z" fill="#ffffff"/></svg>
     </div>
     <p id="bootMsg">MEMUAT MESIN RUST…</p>
   </div>
@@ -30,12 +27,15 @@
   <div id="app" class="hidden">
     <header class="topbar">
       <span class="logo">
-        <svg width="22" height="22" viewBox="0 0 64 64"><path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#7C6CF6"/></svg>
+        <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="8" fill="#16a34a"/>
+          <path d="M34 12 L20 35 h11 l-3 17 L44 27 h-12 z" fill="#ffffff"/>
+        </svg>
         FocusForge
       </span>
       <span class="spacer"></span>
       <span class="pill xp" id="pillXp">Lv 1</span>
-      <span class="pill streak" id="pillStreak">🔥 0</span>
+      <span class="pill streak" id="pillStreak">Streak 0</span>
     </header>
 
     <main id="view"></main>
@@ -49,7 +49,6 @@
 <div id="toast"></div>
 
 <div id="strictOverlay" class="hidden">
-  <div class="big">⛔</div>
   <h2>Kamu keluar dari sesi fokus</h2>
   <p>Strict mode mencatat setiap kali kamu meninggalkan halaman saat fokus berjalan. Kembali ke sini dan lanjutkan.</p>
   <div class="count" id="strictCount">0 pelanggaran pada sesi ini</div>
@@ -57,6 +56,7 @@
 </div>
 
 <script src="focusforge.js"></script>
+<script src="config.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

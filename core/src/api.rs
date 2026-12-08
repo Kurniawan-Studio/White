@@ -170,6 +170,7 @@ pub fn dispatch(conn: &rusqlite::Connection, method: &str, args: &Value) -> Resu
 
         // ---------- sync & leaderboard ----------
         "sync.status" => sync::status(conn),
+        "sync.material" => sync::material(conn, str_arg("pin").ok_or("PIN required")?.as_str()),
         "sync.set_server" => sync::set_server(conn, str_arg("url").unwrap_or_default().as_str()),
         "sync.run" => sync::sync_all(conn, str_arg("pin").as_deref()),
         "sync.connect" => sync::connect(conn, str_arg("pin").ok_or("PIN required")?.as_str()),

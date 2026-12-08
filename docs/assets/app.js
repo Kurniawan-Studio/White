@@ -96,6 +96,92 @@
     }
   });
 
+  /* ------------------------------------- remote: Vercel API + Supabase ----
+     The browser build has no sockets, so the HTTP handshake is done here in
+     JS with the exact same protocol as the Rust client:
+       register -> challenge -> respond(HMAC-SHA256) -> sync / leaderboard   */
+
+  const CFG = window.FF_CONFIG || {};
+
+  function apiBase() {
+    const custom = S.sync && S.sync.server_url;
+    return String(custom || CFG.apiBase || "/api").replace(/\/+$/, "");
+  }
+
+  async function httpPost(path, body) {
+    let res;
+    try {
+      res = await fetch(apiBase() + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {})
+      });
+    } catch (e) {
+      throw new Error("Tidak bisa menghubungi " + apiBase() + " — cek alamat atau deploy Vercel-nya.");
+    }
+    let data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok || !data || data.error) {
+      throw new Error((data && data.error) || "HTTP " + res.status);
+    }
+    return data;
+  }
+
+  function serverToken() {
+    return api("settings.get", { key: "server_token" }).value || "";
+  }
+
+  async function syncMac(verifier, nonce) {
+    if (!window.crypto || !crypto.subtle) {
+      throw new Error("Butuh HTTPS untuk menghitung tanda tangan (crypto.subtle).");
+    }
+    const enc = new TextEncoder();
+    const keyRaw = await crypto.subtle.digest("SHA-256", enc.encode(verifier));
+    const key = await crypto.subtle.importKey("raw", keyRaw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const sig = await crypto.subtle.sign("HMAC", key, enc.encode(nonce));
+    return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  /** state in the same shape the Rust clients exchange (merge reads `tasks`) */
+  function collectState() {
+    const tasks = (api("tasks.list", { include_done: true }).tasks || []);
+    const p = S.profile || {};
+    return {
+      tasks: tasks,
+      profile: {
+        xp: p.xp || 0,
+        level: p.level || 1,
+        streak: p.streak || 0,
+        score: p.productivity_score || 0
+      },
+      source: "web",
+      updated_at: nowSec()
+    };
+  }
+
+  /** import remote tasks that don't exist locally (matched by title) */
+  function importTasks(list) {
+    if (!Array.isArray(list) || !list.length) return 0;
+    const local = (api("tasks.list", { include_done: true }).tasks || []);
+    const have = new Set(local.map((t) => t.title));
+    let n = 0;
+    for (const t of list) {
+      if (!t || !t.title || have.has(t.title)) continue;
+      try {
+        api("tasks.create", {
+          title: String(t.title).slice(0, 200),
+          notes: t.notes || "",
+          due_at: Number(t.due_at) || 0,
+          priority: Number(t.priority) || 2,
+          reminder_at: Number(t.reminder_at) || 0
+        });
+        have.add(t.title);
+        n++;
+      } catch (e) { /* skip unimportable row */ }
+    }
+    return n;
+  }
+
   /* ------------------------------------------------------------ ui ------ */
 
   let toastTimer = null;
@@ -163,8 +249,8 @@
     el.classList.remove("hidden");
     const logo =
       '<div class="auth-logo"><svg width="24" height="24" viewBox="0 0 64 64">' +
-      '<rect width="64" height="64" rx="14" fill="#131318"/>' +
-      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#7C6CF6"/></svg>FocusForge</div>';
+      '<rect width="64" height="64" rx="8" fill="#16a34a"/>' +
+      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#ffffff"/></svg>FocusForge</div>';
     const err = error ? '<div class="auth-error">' + esc(error) + "</div>" : "";
 
     if (mode === "create") {
@@ -255,6 +341,7 @@
     S.tasks = api("tasks.list", { include_done: true }).tasks || [];
     S.routines = api("routines.list", {}).routines || [];
     S.sync = api("sync.status", {});
+    S.token = (api("settings.get", { key: "server_token" }).value || "");
     S.recs = api("recommend.list", {}).recommendations || [];
     paintPills();
   }
@@ -262,7 +349,7 @@
   function paintPills() {
     if (!S.profile) return;
     $("#pillXp").textContent = "Lv " + S.profile.level + " · " + S.profile.xp + " XP";
-    $("#pillStreak").textContent = "🔥 " + S.profile.streak;
+    $("#pillStreak").textContent = "Streak " + S.profile.streak;
   }
 
   async function render() {
@@ -284,16 +371,6 @@
   }
 
   /* ----------------------------------------------------------- views ---- */
-
-  function ring(pct, label, sub) {
-    const r = 52, c = 2 * Math.PI * r;
-    const off = c * (1 - Math.min(1, Math.max(0, pct)));
-    return '<div class="ring"><svg width="116" height="116">' +
-      '<circle cx="58" cy="58" r="' + r + '" stroke="#1f1f27" stroke-width="10" fill="none"/>' +
-      '<circle cx="58" cy="58" r="' + r + '" stroke="#7C6CF6" stroke-width="10" fill="none" ' +
-      'stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
-      '<div class="val">' + label + (sub ? "<small>" + sub + "</small>" : "") + "</div></div>";
-  }
 
   function greeting() {
     const h = new Date().getHours();
@@ -334,15 +411,17 @@
       '<p class="h-sub">' + (active ? "Sesi fokus sedang berjalan. Jangan kabur." :
         (open.length ? open.length + " tugas menunggu. Satu per satu." : "Tidak ada tugas terbuka. Nikmati ketenangan ini.")) + "</p>" +
 
-      '<div class="card"><div class="ring-wrap">' +
-      ring((o.productivity_score || 0) / 100, String(o.productivity_score || 0), "<small>/100</small>") +
-      '<div class="grow">' +
-      '<div class="mono dim" style="font-size:11.5px;letter-spacing:.1em">SKOR PRODUKTIVITAS HARI INI</div>' +
-      '<div style="font-size:15.5px;margin:8px 0 12px" class="muted">' +
-      o.focus_min_today + " menit fokus · " + o.tasks_done_today + " tugas selesai</div>" +
-      '<div class="bar"><i style="width:' + Math.round(pctLvl * 100) + '%"></i></div>' +
-      '<div class="mono dim" style="font-size:12px;margin-top:7px">Level ' + p.level + " · " + p.xp_into_level + "/" + need + " XP ke level berikutnya</div>" +
-      "</div></div></div>" +
+      '<div class="card">' +
+      '<div class="row" style="align-items:flex-start">' +
+      '<div class="grow"><div class="score-num">' + (o.productivity_score || 0) + '<small>/100</small></div>' +
+      '<div class="score-label">Skor produktivitas hari ini</div></div>' +
+      '<div class="grow" style="text-align:right"><div class="score-num">Lv ' + p.level + "</div>" +
+      '<div class="score-label">streak ' + p.streak + " hari</div></div></div>" +
+      '<div class="bar" style="margin-top:14px"><i style="width:' + Math.round(pctLvl * 100) + '%"></i></div>' +
+      '<div class="dim" style="font-size:13.5px;margin-top:7px">' +
+      o.focus_min_today + " menit fokus hari ini · " + o.tasks_done_today + " tugas selesai · " +
+      p.xp_into_level + "/" + need + " XP ke level berikutnya</div>" +
+      "</div>" +
 
       '<div class="card"><h3>Misi hari ini · ' + S.missions.filter(function (m) { return m.done; }).length + "/" + S.missions.length + "</h3>" +
       (S.missions.length ? S.missions.map(function (m) {
@@ -398,7 +477,6 @@
   function viewFocus() {
     const f = S.focus;
     const st = S.strict;
-    const r = 66, c = 2 * Math.PI * r;
     let pct = 0;
     if (f.active && f.planned_secs) pct = 1 - (f.remaining_secs || 0) / f.planned_secs;
 
@@ -406,12 +484,9 @@
       ? '<div class="focus-hero">' +
         '<div class="focus-state live">● sesi aktif</div>' +
         '<div class="clock" id="clock">' + fmtClock(f.remaining_secs) + "</div>" +
-        '<div class="mono dim" style="font-size:12.5px">sisa waktu · rencana ' + Math.round((f.planned_secs || 0) / 60) + " menit</div>" +
-        '<svg class="mini-ring" width="150" height="150" viewBox="0 0 150 150" style="transform:rotate(-90deg)">' +
-        '<circle cx="75" cy="75" r="' + r + '" stroke="#1f1f27" stroke-width="9" fill="none"/>' +
-        '<circle cx="75" cy="75" r="' + r + '" stroke="#4ade80" stroke-width="9" fill="none" stroke-linecap="round" ' +
-        'stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - pct)).toFixed(1) + '"/></svg>' +
-        (f.violations > 0 ? '<div class="viol-badge">⛔ ' + f.violations + " pelanggaran tercatat</div>" : "") +
+        '<div class="mono dim" style="font-size:13px">sisa waktu · rencana ' + Math.round((f.planned_secs || 0) / 60) + " menit</div>" +
+        '<div class="bar" style="max-width:280px;margin:16px auto 0"><i style="width:' + Math.round(pct * 100) + '%"></i></div>' +
+        (f.violations > 0 ? '<div class="viol-badge">' + f.violations + " pelanggaran tercatat</div>" : "") +
         '<div class="btn-row" style="margin-top:18px">' +
         '<button class="btn primary" data-act="finishFocus">✓ Selesai</button>' +
         '<button class="btn danger" data-act="abortFocus">Akhiri</button></div>' +
@@ -483,10 +558,9 @@
       }).join("") + "</div></div>" +
 
       '<div class="card"><h3>Pencapaian · ' + p.achievements_unlocked + "/" + p.achievements_total + "</h3>" +
-      '<div class="ach-grid">' + S.achs.map(function (a, i) {
-        const icons = ["🎯", "⚡", "🔥", "🏆", "🥇", "🧩", "🚀", "🛡️", "💎", "🧠", "⏰", "👑"];
+      '<div class="ach-grid">' + S.achs.map(function (a) {
         return '<div class="ach' + (a.unlocked ? " on" : "") + '"><span class="ic">' +
-          (a.unlocked ? icons[i % icons.length] : "🔒") + "</span><b>" + esc(a.title) + "</b><span>" + esc(a.desc) + "</span></div>";
+          (a.unlocked ? "✓ terbuka" : "— terkunci") + "</span><b>" + esc(a.title) + "</b><span>" + esc(a.desc) + "</span></div>";
       }).join("") + "</div></div>" +
 
       '<div class="card"><h3>Saran</h3>' +
@@ -532,16 +606,19 @@
 
       '<div class="card"><h3>Sinkronisasi &amp; papan peringkat</h3>' +
       '<div class="srow"><span class="grow">Status</span><span class="val">' +
-      (S.sync.configured ? (S.sync.authenticated ? "tersambung" : "server disetel") : "offline (default)") + "</span></div>" +
-      '<div class="srow" style="border-bottom:0;flex-wrap:wrap;gap:10px">' +
-      '<input class="input grow" id="srvUrl" style="min-width:180px" placeholder="http://host:8080" value="' +
-      esc(S.sync.server_url || "") + '">' +
-      '<button class="btn ghost sm" data-act="setServer">Simpan server</button></div>' +
-      '<div class="btn-row" style="margin-top:6px">' +
-      '<button class="btn ghost sm" data-act="syncNow">Sinkron sekarang</button></div>' +
-      '<div class="mono dim" style="font-size:11.5px;margin-top:12px">Terakhir sinkron: ' +
-      (S.sync.last_sync_at ? new Date(S.sync.last_sync_at * 1000).toLocaleString("id-ID") : "belum pernah") +
-      "</div></div>" +
+      (S.token ? "tersambung" : "belum tersambung") + "</span></div>" +
+      '<div class="srow"><span class="grow">Backend</span><span class="val">' + esc(apiBase()) + "</span></div>" +
+      '<div class="srow" style="flex-wrap:wrap;gap:10px">' +
+      '<input class="input grow" id="srvUrl" style="min-width:170px" placeholder="/api atau https://…" value="' +
+      esc(S.sync.server_url || CFG.apiBase || "/api") + '">' +
+      '<button class="btn ghost sm" data-act="setServer">Simpan</button></div>' +
+      '<div class="btn-row" style="margin-top:10px">' +
+      '<button class="btn ' + (S.token ? "ghost" : "primary") + ' sm" data-act="connectServer">Sambungkan (PIN)</button>' +
+      '<button class="btn ghost sm" data-act="syncNow"' + (S.token ? "" : " disabled") + ">Sinkron</button></div>" +
+      '<div class="dim" style="font-size:13px;margin-top:12px">Terakhir sinkron: ' +
+      (S.sync.last_sync_at ? new Date(S.sync.last_sync_at * 1000).toLocaleString("id-ID") : "belum pernah") + "</div>" +
+      '<div class="dim" style="font-size:13px">Data harian tetap di perangkat. Supabase hanya menyimpan salinan ' +
+      "sinkron dan papan peringkat — dijalankan fungsi Vercel di folder <code>api/</code>.</div></div>" +
 
       '<div class="card"><h3>Tentang</h3>' +
       '<div class="srow"><span class="grow">Engine</span><span class="val">Rust → WebAssembly</span></div>' +
@@ -651,27 +728,79 @@
 
       if (act === "setServer") {
         const v = ($("#srvUrl").value || "").trim();
-        api("sync.set_server", { url: v });
-        toast(v ? "Server disimpan." : "Server dihapus.");
+        api("settings.set", { key: "server_url", value: v });
+        if (!v) api("settings.set", { key: "server_token", value: "" });
+        toast(v ? "Alamat API disimpan." : "Alamat dikosongkan.");
         return refresh();
       }
+
+      if (act === "connectServer") {
+        return pinModal(
+          "Sambungkan ke server",
+          "PIN tidak pernah dikirim. Server hanya menerima bukti HMAC-SHA256 dari verifier.",
+          async function (pin) {
+            try {
+              const mat = api("sync.material", { pin: pin });
+              const user = (S.profile && S.profile.username) || "";
+              await httpPost("/register", { username: user, salt: mat.salt, verifier: mat.verifier });
+              const ch = await httpPost("/challenge", { username: user });
+              const mac = await syncMac(mat.verifier, ch.nonce);
+              const r = await httpPost("/respond", { username: user, nonce: ch.nonce, mac: mac });
+              api("settings.set", { key: "server_token", value: r.token });
+              toast("Tersambung ke " + apiBase());
+              refresh();
+            } catch (e) {
+              toast(e.message, true);
+            }
+          }
+        );
+      }
+
       if (act === "syncNow") {
-        return pinModal("Sinkronisasi", "Masukkan PIN untuk autentikasi ke server.", function (pin) {
-          const r = api("sync.connect", { pin: pin });
-          toast("Tersinkron · " + ((r.pushed || 0)) + " data terkirim");
+        try {
+          const token = serverToken();
+          if (!token) return toast("Sambungkan dulu dengan PIN.", true);
+          await httpPost("/sync", { token: token, direction: "push", state: collectState() });
+          const pulled = await httpPost("/sync", { token: token, direction: "pull" });
+          const n = importTasks(pulled.state && pulled.state.tasks);
+          api("settings.set", { key: "last_sync_at", value: String(nowSec()) });
+          toast("Tersinkron · " + n + " tugas diimpor");
           refresh();
-        });
+        } catch (e) {
+          toast(e.message, true);
+        }
       }
+
       if (act === "lbFetch") {
-        const r = api("leaderboard.fetch", {});
-        S.lb = r.leaderboard || r.entries || [];
-        toast(S.lb.length ? S.lb.length + " entri dimuat" : "Belum ada entri (butuh server).");
-        return render();
+        try {
+          const token = serverToken();
+          const r = await httpPost("/leaderboard/list", token ? { token: token } : {});
+          S.lb = r.entries || [];
+          toast(S.lb.length ? S.lb.length + " entri dimuat" : "Papan peringkat masih kosong.");
+          render();
+        } catch (e) {
+          toast(e.message, true);
+        }
       }
+
       if (act === "lbSubmit") {
-        const r = api("leaderboard.submit", {});
-        toast(r.submitted ? "Skor terkirim!" : "Terkirim lokal — server belum tersambung.");
-        return refresh();
+        try {
+          const token = serverToken();
+          if (!token) return toast("Sambungkan dulu dengan PIN.", true);
+          const p = S.profile || {};
+          const r = await httpPost("/leaderboard", {
+            token: token,
+            name: p.username,
+            score: p.productivity_score || 0,
+            level: p.level || 1,
+            streak: p.streak || 0,
+            xp: p.xp || 0
+          });
+          toast("Skor terkirim · peringkat #" + (r.rank || "-"));
+          refresh();
+        } catch (e) {
+          toast(e.message, true);
+        }
       }
     } catch (err) { /* toast sudah tampil */ }
   });
@@ -729,6 +858,25 @@
   }
 
   function pinModal(title, sub, onOk) {
+    // single-PIN variant (e.g. "connect to server")
+    if (onOk) {
+      openModal(
+        title || "Masukkan PIN",
+        '<p class="muted" style="margin-top:0">' + (sub || "Masukkan PIN 6 digit kamu.") + "</p>" +
+        '<div class="field"><label>PIN</label><input class="pin" id="pPin" type="password" inputmode="numeric" maxlength="6" autofocus></div>',
+        function () {
+          $("#modalOk").textContent = "Lanjut";
+          $("#modalOk").onclick = function () {
+            const n = $("#pPin").value.trim();
+            if (!/^\d{6}$/.test(n)) return toast("PIN harus 6 angka.", true);
+            closeModal();
+            onOk(n);
+          };
+        }
+      );
+      return;
+    }
+
     openModal(title || "Ganti PIN",
       '<p class="muted" style="margin-top:0">' + (sub || "Masukkan PIN lama dan PIN baru (6 digit).") + "</p>" +
       '<div class="field"><label>PIN lama</label><input class="pin" id="pOld" type="password" inputmode="numeric" maxlength="6"></div>' +
@@ -736,11 +884,6 @@
       function (m) {
         $("#modalOk").onclick = function () {
           const o = $("#pOld").value.trim(), n = $("#pNew").value.trim();
-          if (onOk) {
-            if (n.length !== 6) return toast("PIN harus 6 angka.", true);
-            closeModal();
-            return onOk(n);
-          }
           if (!/^\d{6}$/.test(n)) return toast("PIN baru harus 6 angka.", true);
           try {
             api("account.change_pin", { old_pin: o, new_pin: n });
@@ -852,8 +995,8 @@
     el.classList.remove("hidden");
     el.innerHTML =
       '<div class="auth-logo"><svg width="24" height="24" viewBox="0 0 64 64">' +
-      '<rect width="64" height="64" rx="14" fill="#131318"/>' +
-      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#7C6CF6"/></svg>FocusForge</div>' +
+      '<rect width="64" height="64" rx="8" fill="#16a34a"/>' +
+      '<path d="M34 10 L18 36 h11 l-3 18 L46 26 h-12 z" fill="#ffffff"/></svg>FocusForge</div>' +
       "<h1>Buka FocusForge</h1>" +
       '<p class="sub">Masukkan nama dan PIN kamu.</p>' +
       '<div class="field"><label>Nama</label><input id="fUser" maxlength="24" autocomplete="username"></div>' +
